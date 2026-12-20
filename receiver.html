@@ -13,12 +13,12 @@
   #clock { color: #8fb8dd; font-size: 72px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
   #date { font-size: 26px; font-weight: 700; text-align: right; }
   #oneliner { margin-top: 8px; color: #c7d2df; font-size: 19px; text-align: right; }
-  main { min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+  main { min-height: 0; display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
   .card { background: #171e29; border: 1px solid #2a3442; border-radius: 10px; padding: 16px 20px; min-width: 0; }
   .label { color: #9aa8ba; font-size: 16px; font-weight: 650; letter-spacing: .06em; }
-  .big { margin-top: 8px; font-size: 34px; font-weight: 700; }
+  .big { margin-top: 8px; font-size: 29px; font-weight: 700; }
   .big .accent { color: #8fb8dd; }
-  .lines { margin-top: 10px; font-size: 21px; line-height: 1.65; color: #dbe4ef; }
+  .lines { margin-top: 10px; font-size: 19px; line-height: 1.6; color: #dbe4ef; }
   .lines b { color: #8fb8dd; font-weight: 700; }
   footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #2a3442; color: #9aa8ba; font-size: 16px; }
   #connection { color: #8fb8dd; font-weight: 650; }
@@ -44,6 +44,14 @@
       <div class="label">幼稚園</div>
       <div class="big" id="kindergarten">--</div>
       <div class="lines" id="kindergarten-lines"></div>
+    </section>
+    <section class="card">
+      <div class="label">期限タスク</div>
+      <div class="lines" id="tasks"></div>
+    </section>
+    <section class="card">
+      <div class="label">未確認通知</div>
+      <div class="lines" id="notifications"></div>
     </section>
     <section class="card">
       <div class="label">スワローズ / 資産</div>
@@ -92,6 +100,9 @@
       const k = d.kindergarten || {};
       $('kindergarten').textContent = k.status || '--';
       $('kindergarten-lines').innerHTML = (k.lines || []).map(esc).join('<br>');
+      $('tasks').innerHTML = (d.tasks || []).map(t => `・${esc(t)}`).join('<br>') || 'なし';
+      $('notifications').innerHTML = (d.notifications || []).map(t => `・${esc(t)}`).join('<br>') || 'なし';
+      if (d.jobAlert) { $('connection').textContent = d.jobAlert; $('connection').style.color = '#e06c5b'; }
       $('misc').innerHTML =
         `スワローズ：<b>${esc(d.swallows)}</b><br>資産 前週比：<b>${esc(d.assetWeekly)}</b>`;
       $('updated').textContent = d.updatedAt || '不明';
