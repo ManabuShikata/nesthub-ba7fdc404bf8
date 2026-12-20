@@ -23,7 +23,8 @@
   // 無料方式：公開済みDashCast Receiver（84912283）を使う。自前登録時は ?appid=XXXX で上書き
   var params = new URLSearchParams(location.search);
   var APP_ID = params.get('appid') || '84912283';
-  var DASHBOARD_URL = (params.get('url') || location.href.replace(/sender\.html.*$/, 'receiver.html')) + location.hash;
+  var base = params.get('url') || (location.href.replace(/sender\.html.*$/, 'receiver.html') + '?v=' + Date.now());
+  var DASHBOARD_URL = base + location.hash;
   window.__onGCastApiAvailable = function (isAvailable) {
     if (!isAvailable) {
       document.getElementById('msg').textContent = 'Cast APIを利用できません。Android版Chromeで開いてください。';
