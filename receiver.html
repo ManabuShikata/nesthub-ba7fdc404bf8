@@ -13,12 +13,12 @@
   #clock { color: #8fb8dd; font-size: 60px; line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; }
   #date { font-size: 26px; font-weight: 700; text-align: right; }
   #oneliner { margin-top: 8px; color: #c7d2df; font-size: 19px; text-align: right; }
-  main { min-height: 0; display: grid; grid-template-columns: 1.1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 14px; }
+  main { min-height: 0; display: grid; grid-template-columns: 1.15fr 1fr 0.9fr 0.95fr; grid-template-rows: 1fr 1fr; gap: 14px; }
   .card { background: #171e29; border: 1px solid #2a3442; border-radius: 10px; padding: 13px 17px; min-width: 0; overflow: hidden; }
   .label { color: #9aa8ba; font-size: 16px; font-weight: 650; letter-spacing: .06em; }
   .big { margin-top: 6px; font-size: 26px; font-weight: 700; }
   .big .accent { color: #8fb8dd; }
-  .lines { margin-top: 8px; font-size: 17px; line-height: 1.55; color: #dbe4ef; }
+  .lines { margin-top: 8px; font-size: 16px; line-height: 1.55; color: #dbe4ef; }
   .lines b { color: #8fb8dd; font-weight: 700; }
   footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #2a3442; color: #9aa8ba; font-size: 16px; }
   #connection { color: #8fb8dd; font-weight: 650; }
@@ -50,8 +50,16 @@
       <div class="lines" id="tasks"></div>
     </section>
     <section class="card">
+      <div class="label">今月の家計</div>
+      <div class="lines" id="household"></div>
+    </section>
+    <section class="card">
       <div class="label">未確認通知</div>
       <div class="lines" id="notifications"></div>
+    </section>
+    <section class="card">
+      <div class="label">電車</div>
+      <div class="lines" id="train"></div>
     </section>
   </main>
   <footer><span>最終更新: <span id="updated">--</span></span><span id="connection">接続中</span></footer>
@@ -97,6 +105,8 @@
       $('kindergarten').textContent = k.status || '--';
       $('kindergarten-lines').innerHTML = (k.lines || []).map(esc).join('<br>');
       $('tasks').innerHTML = (d.tasks || []).map(t => `・${esc(t)}`).join('<br>') || 'なし';
+      $('household').innerHTML = (d.household || []).map(t => esc(t)).join('<br>') || '未取得';
+      $('train').innerHTML = (d.train || []).map(t => esc(t)).join('<br>') || '未取得';
       $('notifications').innerHTML = (d.notifications || []).map(t => `・${esc(t)}`).join('<br>') || 'なし';
       $('updated').textContent = d.updatedAt || '不明';
       if (d.jobAlert) { $('connection').textContent = d.jobAlert; $('connection').style.color = '#e06c5b'; }
