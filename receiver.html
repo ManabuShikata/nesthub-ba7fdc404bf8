@@ -86,11 +86,29 @@
     $('screen').style.transform = `translate(${offset <= 4 ? offset : 8 - offset}px, ${offset <= 4 ? 0 : offset - 4}px)`;
   }, 5 * 60 * 1000);
   const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  async function refresh() {
+  const PCLOUD_CODE = 'XZPE0eJZklIOmo54YGjRTSciQOHvKk4AnA191iqnQd8OvgvI7zmY';
+  async function loadEnc() {
     try {
+      const r = await fetch(`https://api.pcloud.com/getpublinkdownload?code=${PCLOUD_CODE}&ts=${Date.now()}`, { cache: 'no-store' });
+      const meta = await r.json();
+      if (meta.result !== 0) throw new Error('pcloud ' + meta.result);
+      const url = 'https://' + meta.hosts[0] + meta.path;
+      await new Promise((resolve, reject) => {
+        const sc = document.createElement('script');
+        sc.src = url; sc.onload = resolve; sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+      if (window.__enc) return window.__enc;
+      throw new Error('no enc');
+    } catch (e) {
       const r = await fetch(`data.enc.json?ts=${Date.now()}`, { cache: 'no-store' });
       if (!r.ok) throw new Error(r.status);
-      const enc = await r.json();
+      return await r.json();
+    }
+  }
+  async function refresh() {
+    try {
+      const enc = await loadEnc();
       const keyB64 = new URLSearchParams(location.hash.slice(1)).get('k');
       if (!keyB64) throw new Error('no key');
       const keyRaw = Uint8Array.from(atob(keyB64.replace(/-/g,'+').replace(/_/g,'/')), c => c.charCodeAt(0));
