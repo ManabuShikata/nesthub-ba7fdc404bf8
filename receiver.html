@@ -45,17 +45,13 @@
       <div class="big" id="kindergarten">--</div>
       <div class="lines" id="kindergarten-lines"></div>
     </section>
-    <section class="card">
+    <section class="card" style="grid-column: span 2">
       <div class="label">期限タスク</div>
       <div class="lines" id="tasks"></div>
     </section>
     <section class="card">
       <div class="label">未確認通知</div>
       <div class="lines" id="notifications"></div>
-    </section>
-    <section class="card">
-      <div class="label">スワローズ / 資産</div>
-      <div class="lines" id="misc"></div>
     </section>
   </main>
   <footer><span>最終更新: <span id="updated">--</span></span><span id="connection">接続中</span></footer>
@@ -102,11 +98,9 @@
       $('kindergarten-lines').innerHTML = (k.lines || []).map(esc).join('<br>');
       $('tasks').innerHTML = (d.tasks || []).map(t => `・${esc(t)}`).join('<br>') || 'なし';
       $('notifications').innerHTML = (d.notifications || []).map(t => `・${esc(t)}`).join('<br>') || 'なし';
-      if (d.jobAlert) { $('connection').textContent = d.jobAlert; $('connection').style.color = '#e06c5b'; }
-      $('misc').innerHTML =
-        `スワローズ：<b>${esc(d.swallows)}</b><br>資産 前週比：<b>${esc(d.assetWeekly)}</b>`;
       $('updated').textContent = d.updatedAt || '不明';
-      $('connection').textContent = '接続中';
+      if (d.jobAlert) { $('connection').textContent = d.jobAlert; $('connection').style.color = '#e06c5b'; }
+      else { $('connection').textContent = '接続中'; $('connection').style.color = ''; }
     } catch (e) {
       console.error('refresh failed', e);
       $('connection').textContent = '再接続中';
