@@ -18,7 +18,9 @@
   .label { color: #9aa8ba; font-size: 14px; font-weight: 650; letter-spacing: .06em; }
   .big { margin-top: 5px; font-size: 23px; font-weight: 700; }
   .big .accent { color: #8fb8dd; }
-  .lines { margin-top: 7px; font-size: 15px; line-height: 1.5; color: #dbe4ef; }
+  .sched-item { padding: 3px 0; }
+    .sched-item + .sched-item { border-top: 1px solid #2a3442; margin-top: 3px; padding-top: 6px; }
+    .lines { margin-top: 7px; font-size: 15px; line-height: 1.5; color: #dbe4ef; }
   .lines b { color: #8fb8dd; font-weight: 700; }
   footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #2a3442; color: #9aa8ba; font-size: 16px; }
   #connection { color: #8fb8dd; font-weight: 650; }
@@ -104,7 +106,7 @@
       $('weather-lines').innerHTML =
         `洗濯：<b>${esc(w.laundry)}</b><br>ごみ：<b>${esc(w.garbage)}</b><br>傘：<b>${esc(w.umbrella)}</b>`;
       $('schedule').innerHTML = (d.schedule || []).map(s =>
-        `<b>${esc(s.when)}</b>　${esc(s.title)}`).join('<br>') || '予定はありません';
+        `<div class="sched-item"><b>${esc(s.when)}</b>　${esc(s.title)}</div>`).join('') || '予定はありません';
       const k = d.kindergarten || {};
       $('kindergarten').textContent = k.status || '--';
       $('kindergarten-lines').innerHTML = (k.lines || []).map(esc).join('<br>');
