@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>つば九郎 Dashboard 起動</title>
+<style>
+  body { font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif; color: #1a2332;
+    margin: 0; padding: 40px 28px; background: #fff; }
+  h1 { font-size: 24px; color: #1b3a5c; }
+  p { font-size: 16px; line-height: 1.7; color: #3c4a5c; }
+  google-cast-launcher { width: 72px; height: 72px; display: block; margin: 32px 0;
+    --connected-color: #1b3a5c; --disconnected-color: #5a6a7d; }
+  #msg { font-size: 15px; color: #b3261e; }
+</style>
+</head>
+<body>
+<h1>つば九郎 Dashboard</h1>
+<p>下のCastボタンを押して、Nest Hubを選んでください。表示が始まったら、このページは閉じて大丈夫です（実機で検証予定）。</p>
+<google-cast-launcher></google-cast-launcher>
+<p id="msg"></p>
+<script>
+  // 無料方式：公開済みDashCast Receiver（84912283）を使う。自前登録時は ?appid=XXXX で上書き
+  var params = new URLSearchParams(location.search);
+  var APP_ID = params.get('appid') || '84912283';
+  var DASHBOARD_URL = (params.get('url') || location.href.replace(/sender\.html.*$/, 'receiver.html')) + location.hash;
+  window.__onGCastApiAvailable = function (isAvailable) {
+    if (!isAvailable) {
+      document.getElementById('msg').textContent = 'Cast APIを利用できません。Android版Chromeで開いてください。';
+      return;
+    }
+    var ctx = cast.framework.CastContext.getInstance();
+    ctx.setOptions({
+      receiverApplicationId: APP_ID,
+      autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED
+    });
+    ctx.addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, function (e) {
+      if (e.sessionState === cast.framework.SessionState.SESSION_STARTED ||
+          e.sessionState === cast.framework.SessionState.SESSION_RESUMED) {
+        var session = ctx.getCurrentSession();
+        if (session && APP_ID === '84912283') {
+          session.sendMessage('urn:x-cast:com.madmod.dashcast',
+            { url: DASHBOARD_URL, force: false, reload: false, reload_time: 0 });
+        }
+      }
+    });
+  };
+</script>
+<script src="//www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1"></script>
+</body>
+</html>
