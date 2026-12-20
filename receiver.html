@@ -49,9 +49,13 @@
       <div class="label">今月の家計</div>
       <div class="lines" id="household"></div>
     </section>
-    <section class="card" style="grid-column: span 2">
+    <section class="card">
       <div class="label">期限タスク</div>
       <div class="lines" id="tasks"></div>
+    </section>
+    <section class="card">
+      <div class="label">前日動いた銘柄</div>
+      <div class="lines" id="stocks"></div>
     </section>
     <section class="card">
       <div class="label">未確認通知</div>
@@ -107,6 +111,7 @@
       $('tasks').innerHTML = (d.tasks || []).map(t => `・${esc(t)}`).join('<br>') || 'なし';
       $('household').innerHTML = (d.household || []).map(t => esc(t)).join('<br>') || '未取得';
       $('train').innerHTML = (d.train || []).map(t => esc(t)).join('<br>') || '未取得';
+      $('stocks').innerHTML = (d.stocks || []).map(t => esc(t)).join('<br>') || '未取得';
       $('notifications').innerHTML = (d.notifications || []).map(t => `・${esc(t)}`).join('<br>') || 'なし';
       $('updated').textContent = d.updatedAt || '不明';
       if (d.jobAlert) { $('connection').textContent = d.jobAlert; $('connection').style.color = '#e06c5b'; }
