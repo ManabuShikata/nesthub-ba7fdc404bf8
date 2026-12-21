@@ -19,17 +19,29 @@
 <p>下のCastボタンを押して、Nest Hubを選んでください。表示が始まったら、このページは閉じて大丈夫です（実機で検証予定）。</p>
 <google-cast-launcher></google-cast-launcher>
 <p id="msg"></p>
+<p id="chrome" style="display:none"><a id="chrome-link" href="#" style="display:inline-block;background:#1b3a5c;color:#fff;padding:14px 22px;border-radius:8px;text-decoration:none;font-size:17px">Chromeで開く</a></p>
 <script>
   // 無料方式：公開済みDashCast Receiver（84912283）を使う。自前登録時は ?appid=XXXX で上書き
   var params = new URLSearchParams(location.search);
   var APP_ID = params.get('appid') || '84912283';
   var base = params.get('url') || (location.href.replace(/sender\.html.*$/, 'receiver.html') + '?v=' + Date.now());
-  var DASHBOARD_URL = base + location.hash;
+  var key = params.get('k') || new URLSearchParams(location.hash.slice(1)).get('k') || '';
+  var DASHBOARD_URL = base + (key ? '#k=' + key : location.hash);
+  var castReady = false;
+  setTimeout(function () {
+    if (castReady) return;
+    document.getElementById('msg').textContent = 'Castボタンが出ない場合は、下のボタンでChromeで開いてください。';
+    var intent = 'intent://' + location.host + location.pathname + '?k=' + encodeURIComponent(key) +
+      '#Intent;scheme=https;package=com.android.chrome;end';
+    document.getElementById('chrome-link').href = intent;
+    document.getElementById('chrome').style.display = 'block';
+  }, 3000);
   window.__onGCastApiAvailable = function (isAvailable) {
     if (!isAvailable) {
       document.getElementById('msg').textContent = 'Cast APIを利用できません。Android版Chromeで開いてください。';
       return;
     }
+    castReady = true;
     var ctx = cast.framework.CastContext.getInstance();
     ctx.setOptions({
       receiverApplicationId: APP_ID,
